@@ -1,3 +1,5 @@
+![CI](https://github.com/h4kut4ku/java-ci-demo/actions/workflows/ci.yml/badge.svg)
+
 ## Prerequisites:
 - Java JDK version 17+ should be installed in the system
 
