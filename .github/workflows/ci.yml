@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Install dependencies
+        run: ./mvnw -B dependency:go-offline
+
+      - name: Build
+        run: ./mvnw -B package -DskipTests
+
+      - name: Run tests
+        run: ./mvnw -B test
