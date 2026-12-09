@@ -4,17 +4,17 @@ pipeline {
     stages {
         stage('Install Dependencies') {
             steps {
-                sh './mvnw -B dependency:go-offline'
+                sh './mvnw -B -ntp dependency:go-offline'
             }
         }
         stage('Build App') {
             steps {
-                sh './mvnw -B package -DskipTests'
+                sh './mvnw -B -ntp package -DskipTests'
             }
         }
         stage('Run Tests') {
             steps {
-                sh './mvnw -B test'
+                sh './mvnw -B -ntp test'
             }
         }
         stage('Stop Previous Version') {
