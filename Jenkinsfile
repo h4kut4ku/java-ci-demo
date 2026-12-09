@@ -25,7 +25,7 @@ pipeline {
         }
         stage('Deploy App') {
             steps {
-                sh 'JENKINS_NODE_COOKIE=dontKillMe nohup java -jar target/simplecrud-0.0.1-SNAPSHOT.jar --server.port=8081 > app.log 2>&1 &'
+                sh 'JENKINS_NODE_COOKIE=dontKillMe nohup java -jar target/simplecrud-0.0.1-SNAPSHOT.jar --server.port=8081 --spring.datasource.url=jdbc:h2:file:~/productsDB > app.log 2>&1 &'
             }
         }
         stage('Health Check') {
